@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GALAXY ERP</title>
+<meta name="description" content="GALAXY ERP — gestion et comptabilité pour les PME marocaines, avec assistant IA en français et en arabe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, honest young product, Moroccan-first, no hype.
+   IDEA: the name itself — a galaxy turning quietly in deep space.
+   PICTURE: a slowly turning spiral galaxy drawn on canvas behind the hero text.
+   COLOUR and TYPE: deep sea #0a2540, sky #8fd3ff, white, gold #e8b04a; Hanken Grotesk 300/500, Noto Kufi Arabic.
+   LAYOUT: three strips on one axis — tall hero, modules, demo request; footer. */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0d2d4d;--ink:#fff;--soft:#b9cbe0;--sky:#8fd3ff;--pink:#e8b04a;--line:rgba(143,211,255,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"Noto Kufi Arabic","Hanken Grotesk",system-ui,sans-serif;font-size:16px}
+a{color:var(--sky)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px max(5vw,16px)}
+.logo{font-weight:700;letter-spacing:.02em;font-size:20px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-inline-start:auto}
+.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0}
+.links a:hover{color:#fff}
+.lang{display:flex;gap:4px}
+.lang button{min-height:44px;min-width:44px;background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hero-band{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#123a63 0%,#0a2540 55%,#06182b 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:min(82vh,760px)}
+.hero>div{max-width:620px;text-shadow:0 2px 18px rgba(6,24,43,.8)}
+h1{font-weight:300;font-size:clamp(36px,5.2vw,58px);line-height:1.05;margin:0 0 20px;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h3{font-weight:500;font-size:19px;margin:0 0 6px}
+.lead{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:500;text-decoration:none;border:1px solid var(--sky);color:var(--sky);background:transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.hero .btn{text-shadow:none}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#0a2540}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.strip2{background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:36px}
+.mod{padding-top:18px;border-top:1px solid var(--line)}
+.mod p{margin:0;color:var(--soft);font-size:16px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;margin-inline-start:8px;vertical-align:2px;border:1px solid var(--line);color:var(--soft)}
+.tag.on{border-color:var(--sky);color:var(--sky)}
+.tag.next{border-color:var(--pink);color:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.points{list-style:none;padding:0;margin:20px 0 0}
+.points li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.points b{color:#fff;font-weight:500}
+form{display:grid;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:16px;color:#fff;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#msg{font-size:15px;color:var(--sky);min-height:1.5em;margin:0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#e8b04a"/><ellipse cx="13" cy="13" rx="12" ry="5" fill="none" stroke="#8fd3ff" stroke-width="1.5" transform="rotate(-25 13 13)"/></svg>GALAXY</a>
+  <div class="links">
+    <a href="#modules" data-i="nav1">Modules</a>
+    <a href="#maroc" data-i="nav2">Pour le Maroc</a>
+    <a href="#demo" data-i="nav3">Demander une démo</a>
+  </div>
+  <div class="lang" role="group" aria-label="Langue">
+    <button type="button" data-l="fr" aria-pressed="true">FR</button>
+    <button type="button" data-l="ar" aria-pressed="false">ع</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
+
+<header id="top" class="band hero-band"><canvas id="sky" aria-hidden="true"></canvas><div class="wrap hero">
+  <div>
+    <h1 data-i="h1">La gestion et la comptabilité des PME marocaines, réunies autour d'un seul grand livre.</h1>
+    <p class="lead" data-i="lead">GALAXY ERP suit le plan comptable CGNC, la TVA et les délais de paiement légaux, et lit vos factures et relevés pour préparer les écritures. Un assistant IA répond en français et en arabe, en citant ses sources.</p>
+    <div class="cta">
+      <a class="btn main" href="#demo" data-i="cta1">Demander une démo</a>
+      <a class="btn" href="https://demo.galaxy.ma" data-i="cta2">Accès démo (invités)</a>
+    </div>
+    <p class="note" data-i="status">Prototype en développement : nous recherchons des PME et des fiduciaires pour des pilotes.</p>
+  </div>
+</div></header>
+
+<section id="modules" class="band strip2"><div class="wrap">
+  <h2 data-i="mh">Ce que GALAXY fait aujourd'hui, et ce qui arrive</h2>
+  <div class="grid" id="mods"></div>
+</div></section>
+
+<section id="maroc" class="band"><div class="wrap two">
+  <div>
+    <h2 data-i="ph">Conçu pour les règles marocaines</h2>
+    <ul class="points" id="pts"></ul>
+  </div>
+  <div id="demo">
+    <h2 data-i="dh">Demander une démo</h2>
+    <form id="f" novalidate>
+      <div class="row">
+        <label><span data-i="fn">Nom</span><input id="n" required autocomplete="name"></label>
+        <label><span data-i="fc">Société</span><input id="c" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label><span data-i="fe">E-mail</span><input id="e" type="email" required autocomplete="email"></label>
+        <label><span data-i="ft">Vous êtes</span><select id="t"><option data-i="o1">PME</option><option data-i="o2">Fiduciaire / cabinet</option><option data-i="o3">Autre</option></select></label>
+      </div>
+      <label><span data-i="fm">Message</span><textarea id="m"></textarea></label>
+      <button class="btn main" type="submit" data-i="fs">Préparer l'e-mail</button>
+      <p id="msg" role="status"></p>
+      <p class="note" style="margin:0"><span data-i="fa">Ou écrivez-nous directement :</span> <a href="mailto:contact@galaxy.ma">contact@galaxy.ma</a></p>
+    </form>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>© 2026 GALAXY ERP · Casablanca</span>
+  <span data-i="foot">Données traitées conformément à la loi 09-08.</span>
+</div></footer>
+
+<script>
+{
+const T={
+fr:{nav1:"Modules",nav2:"Pour le Maroc",nav3:"Demander une démo",h1:"La gestion et la comptabilité des PME marocaines, réunies autour d'un seul grand livre.",lead:"GALAXY ERP suit le plan comptable CGNC, la TVA et les délais de paiement légaux, et lit vos factures et relevés pour préparer les écritures. Un assistant IA répond en français et en arabe, en citant ses sources.",cta1:"Demander une démo",cta2:"Accès démo (invités)",status:"Prototype en développement : nous recherchons des PME et des fiduciaires pour des pilotes.",mh:"Ce que GALAXY fait aujourd'hui, et ce qui arrive",ph:"Conçu pour les règles marocaines",dh:"Demander une démo",fn:"Nom",fc:"Société",fe:"E-mail",ft:"Vous êtes",o1:"PME",o2:"Fiduciaire / cabinet",o3:"Autre",fm:"Message",fs:"Préparer l'e-mail",fa:"Ou écrivez-nous directement :",foot:"Données traitées conformément à la loi 09-08.",core:"Grand livre",on:"Disponible",next:"En cours",later:"Prévu",err:"Indiquez votre nom et un e-mail valide.",ok:"Votre application de messagerie va s'ouvrir avec la demande. Si rien ne s'ouvre, écrivez à contact@galaxy.ma.",subj:"Demande de démo GALAXY ERP",
+mods:[["Comptabilité CGNC","Plan comptable, journaux, exercices, à-nouveaux, écritures avec validation à deux niveaux.","on"],["Clients et fournisseurs","Fiches avec ICE, IF et RC, factures, règlements, blocages par rôle.","on"],["Lettrage et balance âgée","Rapprochement des factures et règlements, balance âgée selon la loi 69-21.","on"],["Assistant IA FR / AR","Réponses sourcées sur la réglementation et vos données, sans jamais écrire en comptabilité.","on"],["Lecture de documents","Factures et relevés bancaires lus automatiquement, transformés en brouillons à valider.","next"],["Rapprochement bancaire","Lignes de relevé rapprochées du grand livre, écarts à traiter.","next"],["Liasse fiscale","États de synthèse et export EDI vers la DGI.","later"],["Achats et stock","Commandes, réceptions, entrepôts, inventaires.","later"],["Relances","Brouillons d'e-mails et de messages WhatsApp, envoyés après validation.","later"]],
+pts:[["Plan CGNC","intégré, avec contrôles à chaque écriture"],["TVA","taux et régimes marocains, déclarations préparées"],["Délais de paiement","balance âgée et délais légaux (loi 69-21)"],["Identifiants","ICE, IF, RC vérifiés sur chaque partenaire"],["Arabe et français","interface complète, affichage de droite à gauche"],["Contrôle humain","l'IA prépare, une personne valide, tout est tracé"]]},
+ar:{nav1:"الوحدات",nav2:"للمغرب",nav3:"طلب عرض",h1:"تسيير ومحاسبة المقاولات الصغرى والمتوسطة المغربية، حول دفتر أستاذ واحد.",lead:"يعتمد GALAXY ERP المدونة العامة للتطبيع المحاسبي والضريبة على القيمة المضافة وآجال الأداء القانونية، ويقرأ فواتيركم وكشوفاتكم لإعداد القيود. مساعد ذكي يجيب بالعربية والفرنسية مع ذكر مصادره.",cta1:"طلب عرض",cta2:"دخول العرض (المدعوون)",status:"نموذج قيد التطوير: نبحث عن مقاولات ومكاتب محاسبة لتجارب أولى.",mh:"ما يقدمه GALAXY اليوم، وما هو قادم",ph:"مصمم وفق القواعد المغربية",dh:"طلب عرض",fn:"الاسم",fc:"الشركة",fe:"البريد الإلكتروني",ft:"أنتم",o1:"مقاولة",o2:"مكتب محاسبة",o3:"آخر",fm:"الرسالة",fs:"إعداد البريد",fa:"أو راسلونا مباشرة:",foot:"تتم معالجة المعطيات وفق القانون 09-08.",core:"دفتر الأستاذ",on:"متوفر",next:"قيد الإنجاز",later:"مبرمج",err:"المرجو إدخال الاسم وبريد إلكتروني صحيح.",ok:"سيفتح تطبيق البريد مع الطلب. إن لم يفتح، راسلونا على contact@galaxy.ma.",subj:"طلب عرض GALAXY ERP",
+mods:[["المحاسبة وفق CGNC","مخطط الحسابات، اليوميات، السنوات المالية، القيود مع مصادقة على مستويين.","on"],["الزبناء والموردون","بطاقات بـ ICE وIF وRC، فواتير، أداءات، حظر حسب الدور.","on"],["الترصيص وأعمار الديون","مطابقة الفواتير والأداءات، أعمار الديون وفق القانون 69-21.","on"],["مساعد ذكي عربي / فرنسي","أجوبة موثقة المصادر دون أي كتابة في المحاسبة.","on"],["قراءة الوثائق","قراءة الفواتير والكشوفات البنكية آليا وتحويلها إلى مسودات للمصادقة.","next"],["التسوية البنكية","مطابقة سطور الكشف مع دفتر الأستاذ ومعالجة الفوارق.","next"],["الإقرار الضريبي","القوائم التركيبية والتصدير الإلكتروني نحو المديرية العامة للضرائب.","later"],["المشتريات والمخزون","الطلبيات، الاستلام، المستودعات، الجرد.","later"],["التذكير","مسودات رسائل بريد وواتساب تُرسل بعد المصادقة.","later"]],
+pts:[["مخطط CGNC","مدمج مع مراقبة كل قيد"],["الضريبة على القيمة المضافة","الأسعار والأنظمة المغربية"],["آجال الأداء","أعمار الديون والآجال القانونية (69-21)"],["المعرفات","التحقق من ICE وIF وRC لكل شريك"],["العربية والفرنسية","واجهة كاملة من اليمين إلى اليسار"],["مراقبة بشرية","الذكاء يُعد، والإنسان يصادق، وكل شيء مسجل"]]},
+en:{nav1:"Modules",nav2:"Built for Morocco",nav3:"Request a demo",h1:"Management and accounting for Moroccan SMEs, built around one general ledger.",lead:"GALAXY ERP follows the CGNC chart of accounts, Moroccan VAT and legal payment terms, and reads your invoices and statements to prepare entries. An AI assistant answers in French and Arabic and cites its sources.",cta1:"Request a demo",cta2:"Demo access (invited)",status:"Development prototype: we are looking for SMEs and accounting firms for pilots.",mh:"What GALAXY does today, and what's coming",ph:"Built for Moroccan rules",dh:"Request a demo",fn:"Name",fc:"Company",fe:"E-mail",ft:"You are",o1:"SME",o2:"Accounting firm",o3:"Other",fm:"Message",fs:"Prepare the e-mail",fa:"Or write to us directly:",foot:"Data processed in line with law 09-08.",core:"General ledger",on:"Available",next:"In progress",later:"Planned",err:"Please enter your name and a valid e-mail.",ok:"Your mail app will open with the request. If nothing opens, write to contact@galaxy.ma.",subj:"GALAXY ERP demo request",
+mods:[["CGNC accounting","Chart of accounts, journals, fiscal years, opening balances, entries with two-level approval.","on"],["Customers and suppliers","Records with ICE, IF and RC, invoices, payments, blocks per role.","on"],["Matching and ageing","Invoices matched to payments, ageing under law 69-21.","on"],["AI assistant FR / AR","Sourced answers on regulation and your data; it never writes to the books.","on"],["Document reading","Invoices and bank statements read automatically into drafts to approve.","next"],["Bank reconciliation","Statement lines matched to the ledger, differences to resolve.","next"],["Tax return (liasse)","Financial statements and EDI export to the DGI.","later"],["Purchasing and stock","Orders, receipts, warehouses, inventories.","later"],["Reminders","E-mail and WhatsApp drafts, sent after approval.","later"]],
+pts:[["CGNC chart","built in, checked on every entry"],["VAT","Moroccan rates and regimes"],["Payment terms","ageing and legal terms (law 69-21)"],["Identifiers","ICE, IF, RC checked on every partner"],["Arabic and French","full interface, right-to-left layout"],["Human control","AI prepares, a person approves, everything is logged"]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="fr";
+const tagCls={on:"on",next:"next",later:""};
+const render=()=>{
+  const d=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k]});
+  document.getElementById("mods").innerHTML=d.mods.map(([h,p,s])=>`<div class="mod"><h3>${esc(h)}<span class="tag ${tagCls[s]}">${esc(d[s])}</span></h3><p>${esc(p)}</p></div>`).join("");
+  document.getElementById("pts").innerHTML=d.pts.map(([b,t])=>`<li><b>${esc(b)}</b> — ${esc(t)}</li>`).join("");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  try{localStorage.setItem("galaxy-lang",lang)}catch(e){}
+};
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l;render()}));
+try{const s=localStorage.getItem("galaxy-lang");if(s&&T[s])lang=s}catch(e){}
+render();
+
+const cv=document.getElementById("sky"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,dpr=1,stars=[],dust=[];
+let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const build=()=>{
+  stars=Array.from({length:260},()=>({x:rnd(),y:rnd(),r:rnd()*1.2+.2,p:rnd()*6.28,s:.5+rnd()*1.5}));
+  dust=[];const arms=3;
+  for(let i=0;i<4200;i++){
+    const arm=i%arms,t=Math.pow(rnd(),.7),ang=t*4.2+arm*2*Math.PI/arms+gauss()*.28*(1-t*.5),rad=t;
+    const hot=rnd();
+    dust.push({a:ang,r:rad,z:gauss()*.04,sz:rnd()*1.6+.3,c:hot<.12?"240,190,90":hot<.5?"143,211,255":"235,245,255",o:.3+rnd()*.65});
+  }
+  for(let i=0;i<500;i++)dust.push({a:rnd()*6.28,r:Math.abs(gauss())*.12,z:0,sz:rnd()*1.8+.4,c:"255,236,210",o:.4+rnd()*.5});
+};
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+const frame=ts=>{
+  const t=(ts||0)/1000;cx.clearRect(0,0,W,H);
+  for(const s of stars){const tw=.55+.45*Math.sin(t*s.s+s.p);cx.fillStyle=`rgba(255,255,255,${(tw*.8).toFixed(3)})`;cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.283);cx.fill()}
+  const narrow=W<760,gx=narrow?W*.5:(document.documentElement.dir==='rtl'?W*.32:W*.68),gy=narrow?H*.32:H*.5,R=Math.min(narrow?W*.55:W*.42,H*.62),tilt=.42,rot=-t*.025;
+  const glow=(rr,stops)=>{cx.save();cx.translate(gx,gy);cx.rotate(-.35);cx.scale(1,tilt*1.15);const g=cx.createRadialGradient(0,0,0,0,0,rr);stops.forEach(([o,c])=>g.addColorStop(o,c));cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rr,0,6.283);cx.fill();cx.restore()};
+  glow(R*1.05,[[0,"rgba(143,211,255,.10)"],[.5,"rgba(110,150,255,.05)"],[1,"rgba(143,211,255,0)"]]);
+  glow(R*.42,[[0,"rgba(255,236,215,.75)"],[.25,"rgba(232,176,74,.32)"],[.6,"rgba(143,211,255,.08)"],[1,"rgba(143,211,255,0)"]]);
+  cx.globalAlpha=narrow?.6:1;
+  const cs=Math.cos(-.35),sn=Math.sin(-.35);
+  for(const d of dust){
+    const a=d.a+rot*(1.4-d.r*.6),x0=Math.cos(a)*d.r*R,y0=(Math.sin(a)*d.r+d.z)*R*tilt;
+    const x=gx+x0*cs-y0*sn,y=gy+x0*sn+y0*cs;
+    cx.fillStyle=`rgba(${d.c},${d.o})`;cx.fillRect(x,y,d.sz,d.sz);
+  }
+  cx.globalAlpha=1;
+  if(!still)requestAnimationFrame(frame);
+};
+const sizeObs=new ResizeObserver(()=>{size();if(still)frame(0)});
+build();size();sizeObs.observe(cv);
+if(still)frame(0);else requestAnimationFrame(frame);
+document.getElementById("f").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const d=T[lang],v=id=>document.getElementById(id).value.trim(),msg=document.getElementById("msg");
+  const n=v("n"),e=v("e");
+  if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){msg.textContent=d.err;return}
+  const body=`${d.fn}: ${n}\n${d.fc}: ${v("c")}\n${d.fe}: ${e}\n${d.ft}: ${document.getElementById("t").selectedOptions[0].textContent}\n\n${v("m")}`;
+  msg.textContent=d.ok;
+  location.href=`mailto:contact@galaxy.ma?subject=${encodeURIComponent(d.subj)}&body=${encodeURIComponent(body)}`;
+});
+}
+</script>
+</body>
+</html>
